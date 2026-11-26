@@ -1,0 +1,114 @@
+/* ---------- shared stuff, every page uses this ---------- */
+
+body {
+    background: #111111;
+    color: white;
+    margin: 0;
+    padding: 8px;            
+    box-sizing: border-box;
+    min-height: 100vh;      
+    display: flex;
+    flex-direction: column;  
+}
+
+h1 {
+    margin: 0;
+    text-align: center;
+}
+
+button {
+    padding: 10px;
+    background-color: #04AA6D;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* nav bar */
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #333333;
+}
+
+nav ul li {
+    float: left;
+}
+
+nav ul li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+nav ul li a:hover {
+    background-color: #111111;
+}
+
+/* logo (used in nav and footer) */
+.logo {
+    height: 50px;
+    width: 150px;
+    background: url("../Images/Logo.png") center / cover no-repeat;
+    padding: 0;
+    margin: 0;
+}
+
+/* footer */
+footer {
+    background-color: #333333;
+    color: white;
+    margin-top: auto;        
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+.footer-group h3 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+}
+
+.footer-group ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer-group ul li a {
+    display: block;
+    color: white;
+    padding: 6px 0;
+    text-decoration: none;
+}
+
+.footer-group ul li a:hover {
+    color: #cccccc;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 12px 16px;
+    border-top: 1px solid #444444;
+    font-size: 14px;
+    color: #cccccc;
+}
+
+.footer-bottom p {
+    margin: 0;
+}

@@ -1,0 +1,104 @@
+// LOGIN
+document.addEventListener("DOMContentLoaded", function() {
+    const form = document.getElementById("loginform");
+
+    // only run this on pages that actually have the login form
+    if (form) {
+        form.addEventListener("submit", validateForm);
+
+        const inputElements = document.querySelectorAll("input");
+
+        for (let i of inputElements) {
+            i.addEventListener("focus", activeInputBG);
+            i.addEventListener("blur", activeInputBG);
+        }
+    }
+
+    // carousel code goes here later
+});
+
+function validateForm(event) {
+
+  
+    const fullname = document.getElementById('fullname');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const username = document.getElementById('username');
+
+ 
+    const fullnameError = document.getElementById('fullnameError');
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+    const usernameError = document.getElementById('usernameError');
+
+    
+    let isValid = true;
+
+    // Full Name Validation (Must not be blank, min 3 chars)
+    //trim removes whitespace characters from the beginning and end
+    if (fullname.value.trim().length < 3) {
+
+        showError(fullname, fullnameError);
+        isValid = false;
+
+    } else {
+        clearError(fullname, fullnameError);
+    }
+
+
+    // Email Validation (Regex pattern match)
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email.value.trim())) {
+        showError(email, emailError);
+        isValid = false;
+    } else {
+        clearError(email, emailError);
+    }
+
+
+    // Password Validation (Min 8 characters)
+    if (password.value.length < 8) {
+        showError(password, passwordError);
+        isValid = false;
+    } else {
+        clearError(password, passwordError);
+    }
+
+    //username Vaildlation 
+    if(username.value.trim().length<3){
+        showError(username, usernameError);
+        isValid = false;
+
+    }else{
+        clearError(username,usernameError);
+    }
+
+    // Final check
+    if (isValid) {
+        alert("Login Successful!");
+    } else {
+        event.preventDefault();
+    }
+}
+
+function showError(inputElement, errorElement) {
+    inputElement.classList.add("error-border");
+    errorElement.style.display = "block";
+}
+
+function clearError(inputElement, errorElement) {
+    inputElement.classList.remove("error-border");
+    errorElement.style.display = "none";
+}
+
+function activeInputBG(e) {
+    if (!e.target){
+        return;
+    }
+    if (e.type == "focus") {
+        e.target.classList.add("active-input");
+    } else {
+        e.target.classList.remove("active-input");
+    }
+}
+
