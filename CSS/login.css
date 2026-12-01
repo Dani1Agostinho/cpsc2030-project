@@ -2,15 +2,15 @@
 
 /* the white login box, centered with margins instead of absolute */
 form {
-    height: 520px;
+ 
     width: 400px;
     margin: 40px auto;
     border-radius: 10px;
-    backdrop-filter: blur(10px);
+    background-color: #ffffff;
     border: 2px solid rgba(255, 255, 255, 0.1);
     box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
     padding: 35px 35px;
-    background-color: #ffffff;
+   
 }
 
 /* input boxes */
@@ -30,6 +30,15 @@ input[type="text"], input[type="email"], input[type="password"] {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 16px;
+}
+button[type="submit"],
+.cancelbtn {
+    width: 100%;
+    padding: 11px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 12px;
 }
 
 .cancelbtn {
@@ -54,22 +63,16 @@ input.error-border {
     background-color: lightyellow;
 }
 
-/* background pattern, not used yet */
-.bg_pattern {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: #f3efe6;
-    opacity: 0.4;
-    z-index: -1;
-}
 
-.Rectangles {
-    background-image:
-        repeating-linear-gradient(45deg, #e8dc6a 25%, transparent 25%, transparent 75%, #e8dc6a 75%, #e8dc6a),
-        repeating-linear-gradient(45deg, #e8dc6a 25%, #f3efe6 25%, #f3efe6 75%, #e8dc6a 75%, #e8dc6a);
-    background-position: 0 0, 20px 20px;
-    background-size: 40px 40px;
+
+h2{
+    text-align:center;
+    color: orange;
+}
+.avatar {
+    width: 100px;      
+    height: auto;      
+    display: block;
+    margin: 0 auto 16px; 
+   
 }

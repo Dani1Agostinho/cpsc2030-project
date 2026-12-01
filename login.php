@@ -19,11 +19,12 @@
             </ul>
         </nav>
     </header>
-    <h2>Login Page</h2>
+   
   
     <form id="loginform" action="" method="post" novalidate>
+    <h2>Login Page</h2>
   <div class="user_images">
-    <img src="" alt="Avatar" class="avatar">
+    <img src="Images/pika.png" alt="Avatar" class="avatar">
   </div>
 
   <div class="containerlogin">
