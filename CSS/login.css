@@ -32,7 +32,7 @@ input[type="text"], input[type="email"], input[type="password"] {
     padding: 0 16px;
 }
 button[type="submit"],
-.cancelbtn {
+.signoutbtn {
     width: 100%;
     padding: 11px;
     border-radius: 6px;
@@ -41,9 +41,8 @@ button[type="submit"],
     margin-top: 12px;
 }
 
-.cancelbtn {
+.signoutbtn {
     background-color: #f44336;
-    width: 100%;
 }
 
 /* error messages (code.js shows/hides these) */
@@ -63,8 +62,6 @@ input.error-border {
     background-color: lightyellow;
 }
 
-
-
 h2{
     text-align:center;
     color: orange;
@@ -75,4 +72,14 @@ h2{
     display: block;
     margin: 0 auto 16px; 
    
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 0.95rem;
+}
+
+.auth-switch a {
+    text-decoration: underline;
 }

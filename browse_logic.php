@@ -13,6 +13,4 @@ $countStmt = $pdo->prepare("SELECT COUNT(*) FROM Liked_List WHERE AnimeID = ?");
 $countStmt->execute([$id]);
 $likeCount = $countStmt->fetchColumn();
 
-
-
 ?>

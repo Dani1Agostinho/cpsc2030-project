@@ -1,3 +1,7 @@
+<?php
+// Load all the Code for signup/Log in
+require "login_logic.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -31,12 +35,13 @@
       <img src="Images/pika.png" alt="Avatar" class="avatar">
     </div>
 
+    <?php
+    if ($isLoggedIn) {
+      echo '<p style="text-align:center;">Signed in as <b>' . $currentUser . '</b></p>';
+    }
+    ?>
+
     <div class="containerlogin">
-
-      <label for="fullname"><b>Fullname</b></label>
-      <input type="text" placeholder="Enter FullName" name="fullname" id="fullname" required>
-      <div id="fullnameError" class="error-message">Name must be at least 3 characters long.</div>
-
 
       <label for="username"><b>Username</b></label>
       <input type="text" placeholder="Enter Username" name="username" id="username" required>
@@ -46,20 +51,28 @@
       <input type="text" placeholder="Enter Email Address" name="email" id="email" required>
       <div id="emailError" class="error-message">Please enter a valid email address.</div>
 
-
       <label for="password"><b>Password</b></label>
       <input type="password" placeholder="Enter Password" name="password" id="password" required>
       <div id="passwordError" class="error-message">Please enter your password.</div>
 
-      <button type="submit">Login</button>
+      <input type="hidden" name="mode" id="form-mode" value="login">
+
+      <?php
+      if ($errorMsg !== "") {
+        echo '<p class="error-message" style="display:block;">' . $errorMsg . '</p>';
+      }
+      ?>
+
+      <button type="submit" name="mode" value="login">Login</button>
+      <button type="submit" name="mode" value="signout" class="signoutbtn">Sign Out</button>
 
     </div>
 
-    <div class="container" style="background-color:#f1f1f1">
-      <button type="button" class="cancelbtn">Cancel</button>
-
-    </div>
+    
   </form>
+  <p class="auth-switch">
+    Don't have an account? <a href="signup.php">Sign up here</a>
+  </p>
   <footer>
     <div class="footer-content">
       <div class="logo"></div>
