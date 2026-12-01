@@ -1,5 +1,7 @@
 <?php
-session_start();
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+
 // Load all the Code for signup/Log in
 require "signup_login.php";
 ?>
@@ -12,7 +14,7 @@ require "signup_login.php";
   <link rel="stylesheet" href="CSS/style.css"> <!-- shared -->
   <link rel="stylesheet" href="CSS/login.css"> <!-- login only -->
   <script src="code.js" defer></script>
-  <title>Log in</title>
+  <title>Sign Up</title>
 </head>
 
 <body>
@@ -34,8 +36,8 @@ require "signup_login.php";
   </header>
 
 
-  <form id="loginform" action="" method="post" novalidate>
-    <h2>Login Page</h2>
+  <form id="signupform" action="" method="post" novalidate>
+    <h2>Sign Up</h2>
     <div class="user_images">
       <img src="Images/pika.png" alt="Avatar" class="avatar">
     </div>
@@ -66,8 +68,6 @@ require "signup_login.php";
       <input type="password" placeholder="Enter Password" name="password" id="password" required>
       <div id="passwordError" class="error-message">Please enter your password.</div>
 
-      <input type="hidden" name="mode" id="form-mode" value="login">
-
       <?php
       if ($errorMsg !== "") {
         echo '<p class="error-message" style="display:block;">' . $errorMsg . '</p>';
@@ -79,6 +79,9 @@ require "signup_login.php";
 
     </div>
 
+    <p class="auth-switch">
+      Already have an account? <a href="login.php">Log in here</a>
+    </p>
   </form>
   <footer>
     <div class="footer-content">

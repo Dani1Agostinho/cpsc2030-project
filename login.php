@@ -69,7 +69,7 @@ require "login_logic.php";
 
     </div>
 
-
+      
   </form>
   <p class="auth-switch">
     Don't have an account? <a href="signup.php">Sign up here</a>

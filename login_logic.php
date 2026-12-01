@@ -1,6 +1,5 @@
 <?php
 session_start();
-
 require "db.php";
 
 $errorMsg = "";
@@ -23,7 +22,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             header("Location: login.php");
             exit;
         }
-    }else {
+    } else {
         // Login check (by username or email)
         if ($username === "" || $password === "") {
             $errorMsg = "Please enter your username/email and password.";
