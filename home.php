@@ -37,7 +37,7 @@ $popular = array_slice($rows, 10, 5);
             <h2>Anime of the Week</h2>
 
             <div class="carousel-wrapper">
-                <button type="button" class="carousel-btn prev" aria-label="Previous anime"></button>
+                <button type="button" class="carousel-btn prev" id="week-prev" aria-label="Previous anime"></button>
 
                 <div class="carousel-window">
                     <div class="carousel-track" id="week-track">
@@ -51,14 +51,14 @@ $popular = array_slice($rows, 10, 5);
                     </div>
                 </div>
 
-                <button type="button" class="carousel-btn next" aria-label="Next anime"></button>
+                <button type="button" class="carousel-btn next" id="week-next" aria-label="Next anime"></button>
             </div>
         </div>
 
         <div class="anime-section">
             <h2>New Anime</h2>
             <div class="carousel-wrapper">
-                <button type="button" class="carousel-btn prev" aria-label="Previous anime"></button>
+                <button type="button" class="carousel-btn prev" id="new-prev"aria-label="Previous anime"></button>
 
                 <div class="carousel-window">
                     <div class="carousel-track" id="new-track">
@@ -72,14 +72,14 @@ $popular = array_slice($rows, 10, 5);
                     </div>
                 </div>
 
-                <button type="button" class="carousel-btn next" aria-label="Next anime"></button>
+                <button type="button" class="carousel-btn next" id="new-next"aria-label="Next anime"></button>
             </div>
         </div>
 
         <div class="anime-section">
             <h2>Popular of All Time</h2>
             <div class="carousel-wrapper">
-                <button type="button" class="carousel-btn prev" aria-label="Previous anime"></button>
+                <button type="button" class="carousel-btn prev" id="previos-prev"aria-label="Previous anime"></button>
 
                 <div class="carousel-window">
                     <div class="carousel-track" id="popular-track">
@@ -93,7 +93,7 @@ $popular = array_slice($rows, 10, 5);
                     </div>
                 </div>
 
-                <button type="button" class="carousel-btn next" aria-label="Next anime"></button>
+                <button type="button" class="carousel-btn next" id="previos-next"aria-label="Next anime"></button>
             </div>
         </div>
     </main>
@@ -125,5 +125,46 @@ $popular = array_slice($rows, 10, 5);
             <p>&copy; 2026 Daniel Das Neves Agostinho. All rights reserved.</p>
         </div>
     </footer>
+
+
+
+<!-- 
+    <script>
+    document.getElementById("week-prev").addEventListener("click", function () {
+        let track = document.getElementById("week-track");
+        track.appendChild(track.firstElementChild);
+    });
+
+    document.getElementById("week-next").addEventListener("click", function () {
+        let track = document.getElementById("week-track");
+        track.prepend(track.lastElementChild);
+    });
+
+
+    document.getElementById("new-prev").addEventListener("click", function () {
+        let track = document.getElementById("new-track");
+        track.appendChild(track.firstElementChild);
+    });
+
+    document.getElementById("new-next").addEventListener("click", function () {
+        let track = document.getElementById("new-track");
+        track.prepend(track.lastElementChild);
+    });
+
+
+    document.getElementById("previos-prev").addEventListener("click", function () {
+        let track = document.getElementById("popular-track");
+        track.appendChild(track.firstElementChild);
+    });
+
+    document.getElementById("previos-next").addEventListener("click", function () {
+        let track = document.getElementById("popular-track");
+        track.prepend(track.lastElementChild);
+    });
+
+
+
+    
+</script> -->
 </body>
 </html>

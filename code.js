@@ -1,4 +1,5 @@
-// LOGIN
+//LOGIN////////////////////////////////////////////////////////////
+
 document.addEventListener("DOMContentLoaded", function() {
     const form = document.getElementById("loginform");
 
@@ -101,4 +102,39 @@ function activeInputBG(e) {
         e.target.classList.remove("active-input");
     }
 }
+
+
+//Home////////////////////////////////////////////////////////
+
+
+
+document.getElementById("week-prev").addEventListener("click", function () {
+    let track = document.getElementById("week-track");
+    track.appendChild(track.firstElementChild);
+});
+
+document.getElementById("week-next").addEventListener("click", function () {
+    let track = document.getElementById("week-track");
+    track.prepend(track.lastElementChild);
+ });
+ document.getElementById("new-prev").addEventListener("click", function () {
+    let track = document.getElementById("new-track");
+    track.appendChild(track.firstElementChild);
+});
+
+document.getElementById("new-next").addEventListener("click", function () {
+    let track = document.getElementById("new-track");
+    track.prepend(track.lastElementChild);
+});
+
+
+document.getElementById("previos-prev").addEventListener("click", function () {
+    let track = document.getElementById("popular-track");
+    track.appendChild(track.firstElementChild);
+});
+
+document.getElementById("previos-next").addEventListener("click", function () {
+    let track = document.getElementById("popular-track");
+    track.prepend(track.lastElementChild);
+});
 
