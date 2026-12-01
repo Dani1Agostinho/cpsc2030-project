@@ -1,4 +1,5 @@
 <?php
+session_start();
 // Load all the Code for signup/Log in
 require "signup_login.php";
 ?>
@@ -23,7 +24,11 @@ require "signup_login.php";
         </li>
         <li><a href="home.php">Home</a></li>
         <li><a href="list.php">My List</a></li>
-        <li><a href="login.php">Login</a></li>
+        <?php if (!empty($_SESSION["username"])): ?>
+          <li><a href="login.php"><?= htmlspecialchars($_SESSION["username"], ENT_QUOTES, 'UTF-8') ?></a></li>
+        <?php else: ?>
+          <li><a href="login.php">Login</a></li>
+        <?php endif; ?>
       </ul>
     </nav>
   </header>
@@ -70,8 +75,8 @@ require "signup_login.php";
       ?>
 
       <button type="submit">Sign Up</button>
-      
-      
+
+
     </div>
 
   </form>

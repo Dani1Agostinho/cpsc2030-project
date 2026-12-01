@@ -1,31 +1,40 @@
 <?php
+session_start();
 require "db.php";
 
 $rows = $pdo->query("SELECT AnimeID, Title, ImageURL FROM Anime LIMIT 15")->fetchAll();
 
-$week    = array_slice($rows, 0, 5);   
-$new     = array_slice($rows, 5, 5);   
-$popular = array_slice($rows, 10, 5);  
+$week = array_slice($rows, 0, 5);
+$new = array_slice($rows, 5, 5);
+$popular = array_slice($rows, 10, 5);
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
-    <link rel="stylesheet" href="CSS/style.css">  <!-- shared -->
-    <link rel="stylesheet" href="CSS/home.css">   <!-- home only -->
+    <link rel="stylesheet" href="CSS/style.css"> <!-- shared -->
+    <link rel="stylesheet" href="CSS/home.css"> <!-- home only -->
     <script src="code.js" defer></script>
 </head>
+
 <body class="body">
     <header>
         <nav class="navbar">
             <ul class="nav-links">
-                <li><div class="logo"></div></li>
+                <li>
+                    <div class="logo"></div>
+                </li>
                 <li><a href="home.php">Home</a></li>
                 <li><a href="list.php">My List</a></li>
-                <li><a href="login.php">Login</a></li>
+                <?php if (!empty($_SESSION["username"])): ?>
+                    <li><a href="login.php"><?= htmlspecialchars($_SESSION["username"], ENT_QUOTES, 'UTF-8') ?></a></li>
+                <?php else: ?>
+                    <li><a href="login.php">Login</a></li>
+                <?php endif; ?>
             </ul>
         </nav>
     </header>
@@ -41,13 +50,13 @@ $popular = array_slice($rows, 10, 5);
 
                 <div class="carousel-window">
                     <div class="carousel-track" id="week-track">
-                        <?php foreach($week as $anime){
+                        <?php foreach ($week as $anime) {
                             echo '<a class="slide-item" href="browse.php?anime_id=' . $anime['AnimeID'] . '">';
-                            echo '<img src="'. $anime['ImageURL'] .'" alt="' . $anime['Title'] .' Cover art">';
+                            echo '<img src="' . $anime['ImageURL'] . '" alt="' . $anime['Title'] . ' Cover art">';
                             echo '</a>';
                         }
                         ?>
-                        
+
                     </div>
                 </div>
 
@@ -62,13 +71,13 @@ $popular = array_slice($rows, 10, 5);
 
                 <div class="carousel-window">
                     <div class="carousel-track" id="new-track">
-                        <?php foreach($new as $anime){
+                        <?php foreach ($new as $anime) {
                             echo '<a class="slide-item" href="browse.php?anime_id=' . $anime['AnimeID'] . '">';
-                            echo '<img src="'. $anime['ImageURL'] .'" alt="' . $anime['Title'] .' Cover art">';
+                            echo '<img src="' . $anime['ImageURL'] . '" alt="' . $anime['Title'] . ' Cover art">';
                             echo '</a>';
                         }
                         ?>
-                        
+
                     </div>
                 </div>
 
@@ -83,13 +92,13 @@ $popular = array_slice($rows, 10, 5);
 
                 <div class="carousel-window">
                     <div class="carousel-track" id="popular-track">
-                        <?php foreach($popular as $anime){
+                        <?php foreach ($popular as $anime) {
                             echo '<a class="slide-item" href="browse.php?anime_id=' . $anime['AnimeID'] . '">';
-                            echo '<img src="'. $anime['ImageURL'] .'" alt="' . $anime['Title'] .' Cover art">';
+                            echo '<img src="' . $anime['ImageURL'] . '" alt="' . $anime['Title'] . ' Cover art">';
                             echo '</a>';
                         }
                         ?>
-                        
+
                     </div>
                 </div>
 
@@ -122,8 +131,9 @@ $popular = array_slice($rows, 10, 5);
 
         <div class="footer-bottom">
             <p>&copy; 2026 Daniel Das Neves Agostinho and Natsumi Shimosawa
-            . All rights reserved.</p>
+                . All rights reserved.</p>
         </div>
-  </footer>
+    </footer>
 </body>
+
 </html>
