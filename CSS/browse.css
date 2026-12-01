@@ -2,8 +2,9 @@
 
 .title-bar {
     text-align: center;
-    margin-bottom: 12px;
     background-color: #4e4c4c;
+    margin-top: 20px;
+    padding: 10px 0;
 }
 
 .title-bar {
@@ -17,7 +18,9 @@
     gap: 12px;
     align-items: start;
     width: 100%;
+    padding-bottom: 50px;
     margin-bottom: 50px;
+    background-color: #1e1e1e;
 }
 
 .display {
@@ -30,12 +33,15 @@
     max-width: 500px;
     max-height: 600px;
     display: block;
-    margin: 0 50px 0 auto;
+    margin: 20px 20px 0 auto;
 }
 
 .details{
+    margin-bottom: 14px;
     font-size: 2.5rem;
 }
 .description{
+    color: #cccccc; 
+    max-width: 60ch;
     font-size: 1.5rem;
 }

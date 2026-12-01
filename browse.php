@@ -1,11 +1,6 @@
 <?php
-require "db.php";
-
-$id = $_GET['anime_id'];
-
-$stmt = $pdo->prepare("SELECT * FROM Anime WHERE AnimeID = ?");
-$stmt->execute([$id]);
-$anime = $stmt->fetch();
+// Load all the anime, session, likeCount, hasIt, and validation variables from like.php
+require "browse_logic.php";
 ?>
 
 <!DOCTYPE html>
