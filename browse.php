@@ -31,7 +31,7 @@ $anime = $stmt->fetch();
     </header>
     
     <main>
-        <div class="Animechosed">
+        <div class="animechosed">
 
             <!-- title across the top -->
             <div class="title-bar">
@@ -50,16 +50,11 @@ $anime = $stmt->fetch();
                 </div>
 
                 <div class="details">
-                    <p class="author"></p>
-                    <p class="genre"></p>
-
-                    <!-- star rating from the Anime table -->
-                    <div class="average-rating">
-                        <?php
-                            echo '<div class="stars" style="--percent: ' . $percent . '%" title="' . $anime['Rating'] . ' / 5"></div>';
-                        ?>
-                    </div>
-
+                    <!--  Author and Genre of selected anime-->
+                    <?php
+                        echo '<p class="author"> Author: '. $anime['Author'] .' // Genre:'. $anime['Genre'] .'</p>';
+                    ?>
+                    
                     <!-- how many users added this to their list -->
                     <?php
                         echo '<p class="like-count">Users who liked this: ' . $likeCount . '</p>';
@@ -86,8 +81,9 @@ $anime = $stmt->fetch();
                         </select>
                         <button type="submit">Go</button>
                     </form>
-
-                    <p class="description"></p>
+                    <?php
+                        echo '<p class="description">'. $anime['Description'] . '</p>';
+                    ?>
                 </div>
 
             </div>
@@ -95,30 +91,31 @@ $anime = $stmt->fetch();
     </main>
 
     <footer>
-            <div class="footer-content">
-                <div class="logo"></div>
+        <div class="footer-content">
+            <div class="logo"></div>
 
-                <div class="footer-group">
-                    <h3>Navigation</h3>
-                    <ul>
-                        <li><a href="home.php">Home</a></li>
-                        <li><a href="list.php">My List</a></li>
-                        <li><a href="login.php">Login</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-group">
-                    <h3>Social Media</h3>
-                    <ul>
-                        <li><a href="#">Facebook</a></li>
-                        <li><a href="#">Instagram</a></li>
-                    </ul>
-                </div>
+            <div class="footer-group">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="home.php">Home</a></li>
+                    <li><a href="list.php">My List</a></li>
+                    <li><a href="login.php">Login</a></li>
+                </ul>
             </div>
 
-            <div class="footer-bottom">
-                <p>&copy; 2026 Daniel Das Neves Agostinho. All rights reserved.</p>
+            <div class="footer-group">
+                <h3>Social Media</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
             </div>
-    </footer>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Daniel Das Neves Agostinho and Natsumi Shimosawa
+            . All rights reserved.</p>
+        </div>
+  </footer>
 </body>
 </html>
