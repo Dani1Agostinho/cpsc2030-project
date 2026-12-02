@@ -1,4 +1,5 @@
 <?php
+session_start();
 // Load all the Code for signup/Log in
 require "login_logic.php";
 ?>
@@ -23,7 +24,11 @@ require "login_logic.php";
         </li>
         <li><a href="home.php">Home</a></li>
         <li><a href="list.php">My List</a></li>
-        <li><a href="login.php">Login</a></li>
+        <?php if (!empty($_SESSION["username"])): ?>
+          <li><a href="login.php"><?= htmlspecialchars($_SESSION["username"], ENT_QUOTES, 'UTF-8') ?></a></li>
+        <?php else: ?>
+          <li><a href="login.php">Login</a></li>
+        <?php endif; ?>
       </ul>
     </nav>
   </header>
@@ -43,13 +48,9 @@ require "login_logic.php";
 
     <div class="containerlogin">
 
-      <label for="username"><b>Username</b></label>
-      <input type="text" placeholder="Enter Username" name="username" id="username" required>
-      <div id="usernameError" class="error-message">Name must be at least 3 characters long.</div>
-
-      <label for="email"><b>Email</b></label>
-      <input type="text" placeholder="Enter Email Address" name="email" id="email" required>
-      <div id="emailError" class="error-message">Please enter a valid email address.</div>
+      <label for="username"><b>Username or Email</b></label>
+      <input type="text" placeholder="Enter Username or Email" name="username" id="username" required>
+      <div id="usernameError" class="error-message">Please enter at least 3 characters.</div>
 
       <label for="password"><b>Password</b></label>
       <input type="password" placeholder="Enter Password" name="password" id="password" required>
@@ -68,7 +69,7 @@ require "login_logic.php";
 
     </div>
 
-    
+      
   </form>
   <p class="auth-switch">
     Don't have an account? <a href="signup.php">Sign up here</a>

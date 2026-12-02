@@ -1,4 +1,5 @@
 <?php
+session_start();
 // Load all the anime, session, likeCount, hasIt, and validation variables from like.php
 require "list_logic.php";
 ?>
@@ -24,7 +25,11 @@ require "list_logic.php";
                 </li>
                 <li><a href="home.php">Home</a></li>
                 <li><a href="list.php">My List</a></li>
-                <li><a href="login.php">Login</a></li>
+                <?php if (!empty($_SESSION["username"])): ?>
+                    <li><a href="login.php"><?= htmlspecialchars($_SESSION["username"], ENT_QUOTES, 'UTF-8') ?></a></li>
+                <?php else: ?>
+                    <li><a href="login.php">Login</a></li>
+                <?php endif; ?>
             </ul>
         </nav>
     </header>
@@ -60,9 +65,7 @@ require "list_logic.php";
                 ?>
             </tr>
             <tr>
-                <td>Centro comercial Moctezuma</td>
-                <td>Francisco Chang</td>
-                <td>Mexico</td>
+                <td></td>
             </tr>
         </table>
 

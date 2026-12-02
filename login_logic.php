@@ -1,6 +1,5 @@
 <?php
 session_start();
-
 require "db.php";
 
 $errorMsg = "";
@@ -23,13 +22,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             header("Location: login.php");
             exit;
         }
-    }else {
+    } else {
         // Login check (by username or email)
-        if (($username === "" && $email === "") || $password === "") {
+        if ($username === "" || $password === "") {
             $errorMsg = "Please enter your username/email and password.";
         } else {
             $stmt = $pdo->prepare("SELECT * FROM Users WHERE Username = ? OR Email = ?");
-            $stmt->execute([$username, $email]);
+            $stmt->execute([$username, $username]);
             $user = $stmt->fetch();
 
             // password_verify works for hashed passwords; fallback check supports plain text in seed data if any
