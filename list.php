@@ -1,18 +1,27 @@
+<?php
+// Load all the anime, session, likeCount, hasIt, and validation variables from like.php
+require "list_logic.php";
+?>
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My List</title>
-    <link rel="stylesheet" href="CSS/style.css">  <!-- shared -->
-    <link rel="stylesheet" href="CSS/list.css">   <!-- list only -->
+    <link rel="stylesheet" href="CSS/style.css"> <!-- shared -->
+    <link rel="stylesheet" href="CSS/list.css"> <!-- list only -->
     <script src="code.js" defer></script>
 </head>
+
 <body>
     <header>
         <nav class="navbar">
             <ul class="nav-links">
-                <li><div class="logo"></div></li>
+                <li>
+                    <div class="logo"></div>
+                </li>
                 <li><a href="home.php">Home</a></li>
                 <li><a href="list.php">My List</a></li>
                 <li><a href="login.php">Login</a></li>
@@ -28,6 +37,34 @@
             <option value="asc">A - Z</option>
             <option value="desc">Z - A</option>
         </select>
+        <?php foreach ($week as $anime) {
+            echo '<a class="slide-item" href="browse.php?anime_id=' . $anime['AnimeID'] . '">';
+            echo '<img src="' . $anime['ImageURL'] . '" alt="' . $anime['Title'] . ' Cover art">';
+            echo '</a>';
+        }
+        ?>
+        <table style="width:100%">
+            <tr>
+                <th>Cover</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Genre</th>
+                <th>Add/Rmeove</th>
+            </tr>
+            <tr>
+                <?php foreach ($week as $anime) {
+                    echo '<a class="slide-item" href="browse.php?anime_id=' . $anime['AnimeID'] . '">';
+                    echo '<img src="' . $anime['ImageURL'] . '" alt="' . $anime['Title'] . ' Cover art">';
+                    echo '</a>';
+                }
+                ?>
+            </tr>
+            <tr>
+                <td>Centro comercial Moctezuma</td>
+                <td>Francisco Chang</td>
+                <td>Mexico</td>
+            </tr>
+        </table>
 
         <ul id="liked-anime-list">
             <li>
@@ -54,7 +91,6 @@
                 <ul>
                     <li><a href="home.php">Home</a></li>
                     <li><a href="list.php">My List</a></li>
-                    <li><a href="browse.php">Browse</a></li>
                     <li><a href="login.php">Login</a></li>
                 </ul>
             </div>
@@ -69,8 +105,10 @@
         </div>
 
         <div class="footer-bottom">
-            <p>&copy; 2026 Daniel Das Neves Agostinho. All rights reserved.</p>
+            <p>&copy; 2026 Daniel Das Neves Agostinho and Natsumi Shimosawa
+                . All rights reserved.</p>
         </div>
     </footer>
 </body>
+
 </html>

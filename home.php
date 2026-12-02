@@ -107,7 +107,6 @@ $popular = array_slice($rows, 10, 5);
                 <ul>
                     <li><a href="home.php">Home</a></li>
                     <li><a href="list.php">My List</a></li>
-                    <li><a href="browse.php">Browse</a></li>
                     <li><a href="login.php">Login</a></li>
                 </ul>
             </div>
@@ -122,8 +121,10 @@ $popular = array_slice($rows, 10, 5);
         </div>
 
         <div class="footer-bottom">
-            <p>&copy; 2026 Daniel Das Neves Agostinho. All rights reserved.</p>
+            <p>&copy; 2026 Daniel Das Neves Agostinho and Natsumi Shimosawa
+            . All rights reserved.</p>
         </div>
+<<<<<<< HEAD
     </footer>
 
 
@@ -166,5 +167,8 @@ $popular = array_slice($rows, 10, 5);
 
     
 </script> -->
+=======
+  </footer>
+>>>>>>> ebfd1eec587010b4cb6243763b1c83c2176cbc9d
 </body>
 </html>
