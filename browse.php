@@ -6,33 +6,41 @@ require "browse_logic.php";
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="CSS/style.css">  <!-- shared -->
+    <link rel="stylesheet" href="CSS/style.css"> <!-- shared -->
     <link rel="stylesheet" href="CSS/browse.css"> <!-- browse only -->
     <script src="code.js" defer></script>
     <title>Browsing</title>
 </head>
+
 <body>
     <header>
-            <nav class="navbar">
-                <ul class="nav-links">
-                    <li><div class="logo"></div></li>
-                    <li><a href="home.php">Home</a></li>
-                    <li><a href="list.php">My List</a></li>
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li>
+                    <div class="logo"></div>
+                </li>
+                <li><a href="home.php">Home</a></li>
+                <li><a href="list.php">My List</a></li>
+                <?php if (!empty($_SESSION["username"])): ?>
+                    <li><a href="login.php"><?= htmlspecialchars($_SESSION["username"], ENT_QUOTES, 'UTF-8') ?></a></li>
+                <?php else: ?>
                     <li><a href="login.php">Login</a></li>
-                </ul>
-            </nav>
+                <?php endif; ?>
+            </ul>
+        </nav>
     </header>
-    
+
     <main>
         <div class="animechosed">
 
             <!-- title across the top -->
             <div class="title-bar">
                 <?php
-                    echo '<h1> '. $anime['Title'] . '</h1>';
+                echo '<h1> ' . $anime['Title'] . '</h1>';
                 ?>
             </div>
 
@@ -41,44 +49,44 @@ require "browse_logic.php";
 
                 <div class="display">
                     <?php
-                        echo '<img src="'. $anime['ImageURL'] .'" alt="' . $anime['Title'] .' Cover art">';
+                    echo '<img src="' . $anime['ImageURL'] . '" alt="' . $anime['Title'] . ' Cover art">';
                     ?>
                 </div>
 
                 <div class="details">
                     <!--  Author and Genre of selected anime-->
                     <?php
-                        echo '<p class="author"> Author: '. $anime['Author'] .' // Genre:'. $anime['Genre'] .'</p>';
+                    echo '<p class="author"> Author: ' . $anime['Author'] . ' // Genre:' . $anime['Genre'] . '</p>';
                     ?>
-                    
+
                     <!-- how many users added this to their list -->
                     <?php
-                        echo '<p class="like-count">Users who liked this: ' . $likeCount . '</p>';
+                    echo '<p class="like-count">Users who liked this: ' . $likeCount . '</p>';
                     ?>
 
                     <!-- message from like.php (empty most of the time) -->
                     <div class="list-message" role="alert">
                         <?php
-                            if (($_GET['msg'] ?? '') === 'notinlist') {
-                                echo "You don't have this in your list.";
-                            }
+                        if (($_GET['msg'] ?? '') === 'notinlist') {
+                            echo "You don't have this in your list.";
+                        }
                         ?>
                     </div>
 
                     <!-- add / remove dropdown, sends to like.php -->
                     <?php
-                        echo '<form id="likeform" action="like.php" method="post" data-liked="' . ($hasIt ? 1 : 0) . '">';
-                        echo '<input type="hidden" name="anime_id" value="' . $id . '">';
+                    echo '<form id="likeform" action="like.php" method="post" data-liked="' . ($hasIt ? 1 : 0) . '">';
+                    echo '<input type="hidden" name="anime_id" value="' . $id . '">';
                     ?>
-                        <label for="action">My list:</label>
-                        <select name="action" id="action">
-                            <option value="add">Add to my list</option>
-                            <option value="remove">Remove from my list</option>
-                        </select>
-                        <button type="submit">Go</button>
+                    <label for="action">My list:</label>
+                    <select name="action" id="action">
+                        <option value="add">Add to my list</option>
+                        <option value="remove">Remove from my list</option>
+                    </select>
+                    <button type="submit">Go</button>
                     </form>
                     <?php
-                        echo '<p class="description">'. $anime['Description'] . '</p>';
+                    echo '<p class="description">' . $anime['Description'] . '</p>';
                     ?>
                 </div>
 
@@ -110,8 +118,9 @@ require "browse_logic.php";
 
         <div class="footer-bottom">
             <p>&copy; 2026 Daniel Das Neves Agostinho and Natsumi Shimosawa
-            . All rights reserved.</p>
+                . All rights reserved.</p>
         </div>
-  </footer>
+    </footer>
 </body>
+
 </html>

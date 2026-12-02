@@ -33,47 +33,48 @@ require "login_logic.php";
     </nav>
   </header>
 
-
-  <form id="loginform" action="" method="post" novalidate>
-    <h2>Login Page</h2>
-    <div class="user_images">
-      <img src="Images/pika.png" alt="Avatar" class="avatar">
-    </div>
-
-    <?php
-    if ($isLoggedIn) {
-      echo '<p style="text-align:center;">Signed in as <b>' . $currentUser . '</b></p>';
-    }
-    ?>
-
-    <div class="containerlogin">
-
-      <label for="username"><b>Username or Email</b></label>
-      <input type="text" placeholder="Enter Username or Email" name="username" id="username" required>
-      <div id="usernameError" class="error-message">Please enter at least 3 characters.</div>
-
-      <label for="password"><b>Password</b></label>
-      <input type="password" placeholder="Enter Password" name="password" id="password" required>
-      <div id="passwordError" class="error-message">Please enter your password.</div>
-
-      <input type="hidden" name="mode" id="form-mode" value="login">
+  <main>
+    <form id="loginform" action="login.php" method="post" novalidate>
+      <h2>Login Page</h2>
+      <div class="user_images">
+        <img src="Images/pika.png" alt="Avatar" class="avatar">
+      </div>
 
       <?php
-      if ($errorMsg !== "") {
-        echo '<p class="error-message" style="display:block;">' . $errorMsg . '</p>';
+      if ($isLoggedIn) {
+        echo '<p style="text-align:center;">Signed in as <b>' . $currentUser . '</b></p>';
       }
       ?>
 
-      <button type="submit" name="mode" value="login">Login</button>
-      <button type="submit" name="mode" value="signout" class="signoutbtn">Sign Out</button>
+      <div class="containerlogin">
 
-    </div>
+        <label for="username"><b>Username or Email</b></label>
+        <input type="text" placeholder="Enter Username or Email" name="username" id="username" required>
+        <div id="usernameError" class="error-message">Please enter at least 3 characters.</div>
 
-      
-  </form>
-  <p class="auth-switch">
-    Don't have an account? <a href="signup.php">Sign up here</a>
-  </p>
+        <label for="password"><b>Password</b></label>
+        <input type="password" placeholder="Enter Password" name="password" id="password" required>
+        <div id="passwordError" class="error-message">Please enter your password.</div>
+
+        <input type="hidden" name="mode" id="form-mode" value="login">
+
+        <?php
+        if ($errorMsg !== "") {
+          echo '<p class="error-message" style="display:block;">' . $errorMsg . '</p>';
+        }
+        ?>
+
+        <button type="submit" name="mode" value="login">Login</button>
+        <button type="submit" name="mode" value="signout" class="signoutbtn">Sign Out</button>
+
+      </div>
+
+
+    </form>
+    <p class="auth-switch">
+      Don't have an account? <a href="signup.php">Sign up here</a>
+    </p>
+  </main>
   <footer>
     <div class="footer-content">
       <div class="logo"></div>

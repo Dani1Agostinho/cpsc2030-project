@@ -2,6 +2,7 @@
 session_start();
 // Load all the anime, session, likeCount, hasIt, and validation variables from like.php
 require "list_logic.php";
+
 ?>
 
 <!DOCTYPE html>
