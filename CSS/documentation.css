@@ -1,0 +1,33 @@
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px;
+    line-height: 1.6;
+}
+
+h2 {
+    color: #ffbf47;
+    border-bottom: 1px solid #555555;
+    padding-bottom: 6px;
+    margin-top: 32px;
+}
+
+main a {
+    color: #93c5fd;
+}
+
+code {
+    background-color: #2b2f3a;
+    padding: 2px 6px;
+}
+
+main img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 16px;
+}
+
+li {
+    overflow-wrap: anywhere;
+}

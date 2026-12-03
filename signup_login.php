@@ -13,8 +13,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   $email = trim($_POST["email"] ?? "");
   $password = $_POST["password"] ?? "";
 
-  if ($fullname === "" || $username === "" || $email === "" || $password === "") {
-    $errorMsg = "Please fill out all fields to sign up.";
+  if (strlen($fullname) < 3) {
+    $errorMsg = "Full name must be at least 3 characters.";
+  } else if (strlen($username) < 3) {
+    $errorMsg = "Username must be at least 3 characters.";
+  } else if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+    $errorMsg = "Please enter a valid email address.";
+  } else if (strlen($password) < 8) {
+    $errorMsg = "Password must be at least 8 characters.";
   } else {
     $checkStmt = $pdo->prepare("SELECT user_id FROM Users WHERE Username = ? OR Email = ?");
     $checkStmt->execute([$username, $email]);
@@ -37,4 +43,5 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
   }
 }
+
 ?>
