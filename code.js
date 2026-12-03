@@ -24,9 +24,79 @@ document.addEventListener("DOMContentLoaded", function () {
       i.addEventListener("blur", activeInputBG)
     }
   }
-
-  // carousel code goes here later
+  // HOME CAROUSELS (smooth slide)
+  setupCarousel("week-track", "week-prev", "week-next")
+  setupCarousel("new-track", "new-prev", "new-next")
+  setupCarousel("popular-track", "previos-prev", "previos-next")
 })
+
+function showError(input, errorEl) {
+  errorEl.style.display = "block"
+  input.classList.add("error-border")
+}
+
+function clearError(input, errorEl) {
+  errorEl.style.display = "none"
+  input.classList.remove("error-border")
+}
+
+function activeInputBG(event) {
+  event.target.classList.toggle("active-input", event.type === "focus")
+}
+
+function setupCarousel(trackId, prevId, nextId) {
+  const track = document.getElementById(trackId)
+  const prev = document.getElementById(prevId)
+  const next = document.getElementById(nextId)
+  if (!track || !prev || !next) return
+
+  let isMoving = false
+
+  function getStepWidth() {
+    const firstSlide = track.firstElementChild
+    if (!firstSlide) return 0
+    return firstSlide.getBoundingClientRect().width + 16
+  }
+
+  // Next button: slide left smoothly, then move first item to the end
+  next.addEventListener("click", function () {
+    if (isMoving) return
+    isMoving = true
+    const step = getStepWidth()
+
+    track.style.transition = "transform 0.35s ease"
+    track.style.transform = `translateX(-${step}px)`
+
+    track.addEventListener("transitionend", function handler() {
+      track.removeEventListener("transitionend", handler)
+      track.style.transition = "none"
+      track.appendChild(track.firstElementChild)
+      track.style.transform = "translateX(0px)"
+      isMoving = false
+    })
+  })
+  // Prev button: move last item to front off-screen, then slide right smoothly
+  prev.addEventListener("click", function () {
+    if (isMoving) return
+    isMoving = true
+    const step = getStepWidth()
+
+    track.style.transition = "none"
+    track.prepend(track.lastElementChild)
+    track.style.transform = `translateX(-${step}px)`
+
+    // Force browser to apply the starting position before animating back to 0
+    void track.offsetWidth
+
+    track.style.transition = "transform 0.35s ease"
+    track.style.transform = "translateX(0px)"
+
+    track.addEventListener("transitionend", function handler() {
+      track.removeEventListener("transitionend", handler)
+      isMoving = false
+    })
+  })
+}
 
 function validateForm(event) {
   const form = event.target
@@ -105,39 +175,4 @@ function validateForm(event) {
     event.preventDefault()
   }
 }
-
-
-//Home////////////////////////////////////////////////////////
-
-
-
-document.getElementById("week-prev").addEventListener("click", function () {
-    let track = document.getElementById("week-track");
-    track.appendChild(track.firstElementChild);
-});
-
-document.getElementById("week-next").addEventListener("click", function () {
-    let track = document.getElementById("week-track");
-    track.prepend(track.lastElementChild);
- });
- document.getElementById("new-prev").addEventListener("click", function () {
-    let track = document.getElementById("new-track");
-    track.appendChild(track.firstElementChild);
-});
-
-document.getElementById("new-next").addEventListener("click", function () {
-    let track = document.getElementById("new-track");
-    track.prepend(track.lastElementChild);
-});
-
-
-document.getElementById("previos-prev").addEventListener("click", function () {
-    let track = document.getElementById("popular-track");
-    track.appendChild(track.firstElementChild);
-});
-
-document.getElementById("previos-next").addEventListener("click", function () {
-    let track = document.getElementById("popular-track");
-    track.prepend(track.lastElementChild);
-});
 

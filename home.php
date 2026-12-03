@@ -67,7 +67,7 @@ $popular = array_slice($rows, 10, 5);
         <div class="anime-section">
             <h2>New Anime</h2>
             <div class="carousel-wrapper">
-                <button type="button" class="carousel-btn prev" id="new-prev"aria-label="Previous anime"></button>
+                <button type="button" class="carousel-btn prev" id="new-prev" aria-label="Previous anime"></button>
 
                 <div class="carousel-window">
                     <div class="carousel-track" id="new-track">
@@ -81,14 +81,14 @@ $popular = array_slice($rows, 10, 5);
                     </div>
                 </div>
 
-                <button type="button" class="carousel-btn next" id="new-next"aria-label="Next anime"></button>
+                <button type="button" class="carousel-btn next" id="new-next" aria-label="Next anime"></button>
             </div>
         </div>
 
         <div class="anime-section">
             <h2>Popular of All Time</h2>
             <div class="carousel-wrapper">
-                <button type="button" class="carousel-btn prev" id="previos-prev"aria-label="Previous anime"></button>
+                <button type="button" class="carousel-btn prev" id="previos-prev" aria-label="Previous anime"></button>
 
                 <div class="carousel-window">
                     <div class="carousel-track" id="popular-track">
@@ -102,7 +102,7 @@ $popular = array_slice($rows, 10, 5);
                     </div>
                 </div>
 
-                <button type="button" class="carousel-btn next" id="previos-next"aria-label="Next anime"></button>
+                <button type="button" class="carousel-btn next" id="previos-next" aria-label="Next anime"></button>
             </div>
         </div>
     </main>
