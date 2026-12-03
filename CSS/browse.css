@@ -35,12 +35,13 @@
     margin: 20px 20px 0 auto;
 }
 
-.details{
+.details {
     margin-bottom: 14px;
     font-size: 2.5rem;
 }
-.description{
-    color: #cccccc; 
+
+.description {
+    color: #cccccc;
     max-width: 60ch;
     font-size: 1.5rem;
 }
@@ -55,9 +56,22 @@
     background-color: #2b2f3a;
     border-left: 4px solid #60a5fa;
     border-radius: 6px;
+    animation: fadeSlideIn 0.25s ease-out;
 }
 
 .list-message a {
     color: #93c5fd;
     text-decoration: underline;
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

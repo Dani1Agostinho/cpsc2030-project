@@ -46,7 +46,7 @@ $popular = array_slice($rows, 10, 5);
             <h2>Anime of the Week</h2>
 
             <div class="carousel-wrapper">
-                <button type="button" class="carousel-btn prev" id="new-prev" aria-label="Previous anime"></button>
+                <button type="button" class="carousel-btn prev" id="week-prev" aria-label="Previous anime"></button>
 
                 <div class="carousel-window">
                     <div class="carousel-track" id="week-track">
