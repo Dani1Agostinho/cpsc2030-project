@@ -23,6 +23,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if (empty($_SESSION["user_id"])) {
         header("Location: browse.php?anime_id=$animeId&msg=notloggedin");
+        exit;
     }
 
     $checkStmt = $pdo->prepare("SELECT COUNT(*) FROM Liked_List WHERE user_id = ? AND AnimeID = ?");
