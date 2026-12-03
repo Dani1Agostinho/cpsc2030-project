@@ -24,6 +24,7 @@ button {
     border-radius: 4px;
     cursor: pointer;
     margin-top: 10px;
+    min-height: 44px; 
 }
 
 /* nav bar */
@@ -31,19 +32,22 @@ nav ul {
     list-style-type: none;
     margin: 0;
     padding: 0;
-    overflow: hidden;
+    /* overflow: hidden; */
     background-color: #333333;
+    display: flex;
+    flex-wrap: wrap;                   
+    align-items: center;
 }
 
-nav ul li {
+/* nav ul li {
     float: left;
-}
+} */
 
 nav ul li a {
     display: block;
     color: white;
     text-align: center;
-    padding: 14px 16px;
+    padding: 12px ;
     text-decoration: none;
 }
 
@@ -53,8 +57,8 @@ nav ul li a:hover {
 
 /* logo (used in nav and footer) */
 .logo {
-    height: 50px;
-    width: 150px;
+    height: 53x;
+    width: 100px;
     background: url("../Images/Logo.png") center / cover no-repeat;
     padding: 0;
     margin: 0;
@@ -69,14 +73,14 @@ footer {
 
 .footer-content {
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+    flex-direction: column;
+    /* justify-content: space-between; */
     align-items: flex-start;
     flex-wrap: wrap;
-    gap: 24px;
+    gap: 16px;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 24px 16px;
+    padding: 16px;
 }
 
 .footer-group h3 {
@@ -93,7 +97,7 @@ footer {
 .footer-group ul li a {
     display: block;
     color: white;
-    padding: 6px 0;
+    padding: 10px 0;
     text-decoration: none;
 }
 
@@ -111,4 +115,31 @@ footer {
 
 .footer-bottom p {
     margin: 0;
+}
+
+@media (min-width: 900px) {
+    nav ul li a {
+        padding: 14px 16px;
+    }
+
+    .logo {
+        height: 50px;
+        width: 150px;
+    }
+
+    .footer-content {
+        flex-direction: row;           
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 24px;
+        padding: 24px 16px;
+    }
+
+    .footer-group ul li a {
+        padding: 6px 0;
+    }
+
+    .footer-bottom {
+        font-size: 14px;
+    }
 }
