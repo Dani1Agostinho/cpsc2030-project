@@ -31,6 +31,7 @@ require "list_logic.php";
                 <?php else: ?>
                     <li><a href="login.php">Login</a></li>
                 <?php endif; ?>
+                <li><a href="Documentation.php">Documentation</a></li>
             </ul>
         </nav>
     </header>
@@ -38,7 +39,7 @@ require "list_logic.php";
     <main>
         <h1>My Liked Anime</h1>
 
-        <?php if (count($rows) == 0) : ?>
+        <?php if (count($rows) == 0): ?>
             <p>Your list is empty. Go to the <a href="home.php">home page</a> to add some anime.</p>
         <?php endif; ?>
 

@@ -35,6 +35,7 @@ $popular = array_slice($rows, 10, 5);
                 <?php else: ?>
                     <li><a href="login.php">Login</a></li>
                 <?php endif; ?>
+                <li><a href="Documentation.php">Documentation</a></li>
             </ul>
         </nav>
     </header>

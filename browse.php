@@ -30,6 +30,7 @@ require "browse_logic.php";
                 <?php else: ?>
                     <li><a href="login.php">Login</a></li>
                 <?php endif; ?>
+                <li><a href="Documentation.php">Documentation</a></li>
             </ul>
         </nav>
     </header>
