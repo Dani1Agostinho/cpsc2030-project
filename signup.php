@@ -37,7 +37,7 @@ require "signup_login.php";
     <form id="signupform" action="signup.php" method="post" novalidate>
       <h2>Sign Up</h2>
       <div class="user_images">
-        <img src="Images/pika.png" alt="Avatar" class="avatar">
+        <img src="Images/pokepeace_02.png" alt="Avatar" class="avatar">
       </div>
 
       <?php
