@@ -37,7 +37,7 @@ require "login_logic.php";
     <form id="loginform" action="login.php" method="post" novalidate>
       <h2>Login Page</h2>
       <div class="user_images">
-        <img src="Images/pika.png" alt="Avatar" class="avatar">
+        <img src="Images/pokepeace_02.png" alt="Avatar" class="avatar">
       </div>
 
       <?php
