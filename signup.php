@@ -1,6 +1,6 @@
 <?php
 
-// Load all the Code for signup/Log in
+// Load all the Code for signup_login.php
 require "signup_login.php";
 ?>
 <!DOCTYPE html>

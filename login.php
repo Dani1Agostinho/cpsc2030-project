@@ -1,6 +1,6 @@
 <?php
 session_start();
-// Load all the Code for signup/Log in
+// Load all the Code for login_logic.php
 require "login_logic.php";
 ?>
 <!DOCTYPE html>
