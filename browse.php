@@ -67,15 +67,26 @@ require "browse_logic.php";
                     <!-- message from like.php (empty most of the time) -->
                     <div class="list-message" role="alert">
                         <?php
-                        if (($_GET['msg'] ?? '') === 'notinlist') {
-                            echo "You don't have this in your list.";
+                        if (isset($_GET['msg'])) {
+                            $msg = $_GET['msg'];
+                            if ($msg == 'notloggedin') {
+                                echo 'Please <a href="login.php">log in</a> to change your list.';
+                            } else if ($msg == 'added') {
+                                echo 'Added to your list.';
+                            } else if ($msg == 'removed') {
+                                echo 'Removed from your list.';
+                            } else if ($msg == 'alreadyinlist') {
+                                echo 'This anime is already in your list.';
+                            } else if ($msg == 'notinlist') {
+                                echo "You don't have this in your list.";
+                            }
                         }
                         ?>
                     </div>
 
                     <!-- add / remove dropdown, sends to like.php -->
                     <?php
-                    echo '<form id="likeform" action="like.php" method="post" data-liked="' . ($hasIt ? 1 : 0) . '">';
+                    echo '<form id="likeform" action="browse.php?anime_id=' . $id . '" method="post" data-liked="' . ($hasIt ? 1 : 0) . '">';
                     echo '<input type="hidden" name="anime_id" value="' . $id . '">';
                     ?>
                     <label for="action">My list:</label>

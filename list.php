@@ -1,6 +1,6 @@
 <?php
 session_start();
-// Load all the anime, session, likeCount, hasIt, and validation variables from like.php
+// Load all the anime, session, likeCount, hasIt, and validation variables from list.php
 require "list_logic.php";
 
 ?>
@@ -38,52 +38,36 @@ require "list_logic.php";
     <main>
         <h1>My Liked Anime</h1>
 
-        <label for="sort-anime">Order by name:</label>
-        <select id="sort-anime">
-            <option value="asc">A - Z</option>
-            <option value="desc">Z - A</option>
-        </select>
-        <?php foreach ($week as $anime) {
-            echo '<a class="slide-item" href="browse.php?anime_id=' . $anime['AnimeID'] . '">';
-            echo '<img src="' . $anime['ImageURL'] . '" alt="' . $anime['Title'] . ' Cover art">';
-            echo '</a>';
-        }
-        ?>
-        <table style="width:100%">
+        <?php if (count($rows) == 0) : ?>
+            <p>Your list is empty. Go to the <a href="home.php">home page</a> to add some anime.</p>
+        <?php endif; ?>
+
+        <table>
             <tr>
                 <th>Cover</th>
                 <th>Title</th>
                 <th>Author</th>
                 <th>Genre</th>
-                <th>Add/Rmeove</th>
+                <th>Remove</th>
             </tr>
-            <tr>
-                <?php foreach ($week as $anime) {
-                    echo '<a class="slide-item" href="browse.php?anime_id=' . $anime['AnimeID'] . '">';
-                    echo '<img src="' . $anime['ImageURL'] . '" alt="' . $anime['Title'] . ' Cover art">';
-                    echo '</a>';
-                }
-                ?>
-            </tr>
-            <tr>
-                <td></td>
-            </tr>
+            <?php foreach ($rows as $anime) {
+                echo '<tr>';
+                echo '<td><a href="browse.php?anime_id=' . $anime['AnimeID'] . '"><img src="' . $anime['ImageURL'] . '" alt="' . $anime['Title'] . ' Cover art"></a></td>';
+                echo '<td>' . $anime['Title'] . '</td>';
+                echo '<td>' . $anime['Author'] . '</td>';
+                echo '<td>' . $anime['Genre'] . '</td>';
+                echo '<td>';
+                echo '<form action="list.php" method="post">';
+                echo '<input type="hidden" name="anime_id" value="' . $anime['AnimeID'] . '">';
+                echo '<input type="hidden" name="action" value="remove">';
+                echo '<input type="hidden" name="from" value="list">';
+                echo '<button type="submit">Remove</button>';
+                echo '</form>';
+                echo '</td>';
+                echo '</tr>';
+            }
+            ?>
         </table>
-
-        <ul id="liked-anime-list">
-            <li>
-                <span>Attack on Titan</span>
-                <button type="button">Remove</button>
-            </li>
-            <li>
-                <span>Death Note</span>
-                <button type="button">Remove</button>
-            </li>
-            <li>
-                <span>Naruto</span>
-                <button type="button">Remove</button>
-            </li>
-        </ul>
     </main>
 
     <footer>
