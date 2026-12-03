@@ -1,25 +1,34 @@
-/* ---------- browse (single anime) page only ---------- */
+/* ---------- browse (single anime) page only, mobile first ---------- */
+
+.animechosed {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+    box-sizing: border-box;
+}
 
 .title-bar {
-    text-align: center;
     background-color: #4e4c4c;
     margin-top: 20px;
-    padding: 10px 0;
+    padding: 10px 12px;
+    text-align: center;
 }
 
-.title-bar {
-    font-size: 2.2rem;
+.title-bar h1 {
+    font-size: 1.6rem;
 }
 
+/* MOBILE: one column, image on top, details underneath */
 .anime-body {
     display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: 12px;
+    grid-template-columns: 1fr;
+    gap: 16px;
     align-items: start;
-    width: 100%;
-    padding-bottom: 50px;
-    margin-bottom: 50px;
+    padding: 16px;
+    margin-bottom: 32px;
     background-color: #1e1e1e;
+    box-sizing: border-box;
 }
 
 .display {
@@ -27,23 +36,46 @@
 }
 
 .display img {
-    width: 100%;
-    height: auto;
-    max-width: 500px;
-    max-height: 600px;
     display: block;
-    margin: 20px 20px 0 auto;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    max-height: 600px;
+    object-fit: contain;
+    margin: 0 auto;
 }
 
 .details {
-    margin-bottom: 14px;
-    font-size: 2.5rem;
+    font-size: 1.1rem;
+}
+
+.details p {
+    margin: 0 0 10px;
+}
+
+/* add / remove dropdown, wraps nicely on small screens */
+#likeform {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+#likeform select {
+    min-height: 44px;
+    padding: 0 8px;
+}
+
+#likeform button {
+    margin-top: 0;
 }
 
 .description {
     color: #cccccc;
     max-width: 60ch;
-    font-size: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
 }
 
 .list-message:not(:empty) {
@@ -69,9 +101,33 @@
         opacity: 0;
         transform: translateY(-6px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+/* DESKTOP: image left, details right (CSS Grid, 2 columns) */
+@media (min-width: 900px) {
+    .title-bar h1 {
+        font-size: 2.2rem;
+    }
+
+    .anime-body {
+        grid-template-columns: 1fr 1.4fr;
+        gap: 24px;
+        padding: 24px;
+    }
+
+    .display img {
+        margin: 0 0 0 auto;
+    }
+
+    .details {
+        font-size: 1.5rem;
+    }
+
+    .description {
+        font-size: 1.25rem;
     }
 }

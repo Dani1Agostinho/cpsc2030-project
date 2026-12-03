@@ -4,11 +4,11 @@ body {
     background: #111111;
     color: white;
     margin: 0;
-    padding: 8px;            
+    padding: 0;
     box-sizing: border-box;
-    min-height: 100vh;      
+    min-height: 100vh;
     display: flex;
-    flex-direction: column;  
+    flex-direction: column;
 }
 
 h1 {
@@ -24,7 +24,7 @@ button {
     border-radius: 4px;
     cursor: pointer;
     margin-top: 10px;
-    min-height: 44px; 
+    min-height: 44px;
 }
 
 /* nav bar */
@@ -32,22 +32,18 @@ nav ul {
     list-style-type: none;
     margin: 0;
     padding: 0;
-    /* overflow: hidden; */
     background-color: #333333;
     display: flex;
-    flex-wrap: wrap;                   
+    flex-wrap: wrap;
     align-items: center;
+    gap: 4px;
 }
-
-/* nav ul li {
-    float: left;
-} */
 
 nav ul li a {
     display: block;
     color: white;
     text-align: center;
-    padding: 12px ;
+    padding: 12px;
     text-decoration: none;
 }
 
@@ -57,9 +53,11 @@ nav ul li a:hover {
 
 /* logo (used in nav and footer) */
 .logo {
-    height: 53x;
+    display: block;
+    flex-shrink: 0;
+    height: 53px; /* fixed typo: was 53x */
     width: 100px;
-    background: url("../Images/Logo.png") center / cover no-repeat;
+    background: url("../Images/Logo.png") center / contain no-repeat;
     padding: 0;
     margin: 0;
 }
@@ -68,19 +66,23 @@ nav ul li a:hover {
 footer {
     background-color: #333333;
     color: white;
-    margin-top: auto;        
+    margin-top: auto;
 }
 
 .footer-content {
     display: flex;
-    flex-direction: column;
-    /* justify-content: space-between; */
+    flex-direction: row; /* side-by-side on mobile too */
+    justify-content: space-between;
     align-items: flex-start;
     flex-wrap: wrap;
     gap: 16px;
     max-width: 1200px;
     margin: 0 auto;
     padding: 16px;
+}
+
+.footer-group {
+    flex: 1 1 130px; /* lets columns sit side-by-side and wrap cleanly on tiny screens */
 }
 
 .footer-group h3 {
@@ -128,11 +130,12 @@ footer {
     }
 
     .footer-content {
-        flex-direction: row;           
-        justify-content: space-between;
-        flex-wrap: wrap;
         gap: 24px;
         padding: 24px 16px;
+    }
+
+    .footer-group {
+        flex: 0 1 auto;
     }
 
     .footer-group ul li a {

@@ -123,8 +123,8 @@ $popular = array_slice($rows, 10, 5);
             <div class="footer-group">
                 <h3>Social Media</h3>
                 <ul>
-                    <li><a href="#">Facebook</a></li>
-                    <li><a href="#">Instagram</a></li>
+                    <li><a href="https://www.facebook.com/">Facebook</a></li>
+                    <li><a href="https://www.instagram.com/">Instagram</a></li>
                 </ul>
             </div>
         </div>

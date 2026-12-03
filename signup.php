@@ -81,31 +81,31 @@ require "signup_login.php";
   </main>
   </form>
   <footer>
-    <div class="footer-content">
-      <div class="logo"></div>
+        <div class="footer-content">
+            <div class="logo"></div>
 
-      <div class="footer-group">
-        <h3>Navigation</h3>
-        <ul>
-          <li><a href="home.php">Home</a></li>
-          <li><a href="list.php">My List</a></li>
-          <li><a href="login.php">Login</a></li>
-        </ul>
-      </div>
+            <div class="footer-group">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="home.php">Home</a></li>
+                    <li><a href="list.php">My List</a></li>
+                    <li><a href="login.php">Login</a></li>
+                </ul>
+            </div>
 
-      <div class="footer-group">
-        <h3>Social Media</h3>
-        <ul>
-          <li><a href="#">Facebook</a></li>
-          <li><a href="#">Instagram</a></li>
-        </ul>
-      </div>
-    </div>
+            <div class="footer-group">
+                <h3>Social Media</h3>
+                <ul>
+                    <li><a href="https://www.facebook.com/">Facebook</a></li>
+                    <li><a href="https://www.instagram.com/">Instagram</a></li>
+                </ul>
+            </div>
+        </div>
 
-    <div class="footer-bottom">
-      <p>&copy; 2026 Daniel Das Neves Agostinho and Natsumi Shimosawa
-        . All rights reserved.</p>
-    </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Daniel Das Neves Agostinho and Natsumi Shimosawa
+                . All rights reserved.</p>
+        </div>
   </footer>
 
 </body>
